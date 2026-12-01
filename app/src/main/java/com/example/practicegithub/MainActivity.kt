@@ -38,7 +38,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         text = "Hello $name!",
         modifier = modifier
     )
-    Text("这是 main 分支写的新代码")
+    Text("这是 branch-b 写的新代码")
 }
 
 @Preview(showBackground = true)
