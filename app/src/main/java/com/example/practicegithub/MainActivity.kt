@@ -38,7 +38,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         text = "Hello $name!",
         modifier = modifier
     )
-    Text("大功告成，完美合并！")
+    Text("这是 main 分支写的新代码")
 }
 
 @Preview(showBackground = true)
