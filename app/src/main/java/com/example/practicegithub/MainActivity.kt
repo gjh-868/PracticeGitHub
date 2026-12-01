@@ -17,10 +17,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
             PracticeGithubTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
+
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
                     )
@@ -36,7 +38,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         text = "Hello $name!",
         modifier = modifier
     )
-    Text("我是 main 分支的修改")
+    Text("大功告成，完美合并！")
 }
 
 @Preview(showBackground = true)
