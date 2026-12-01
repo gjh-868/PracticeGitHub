@@ -36,6 +36,7 @@ fun Greeting(name: String, modifier: Modifier = Modifier) {
         text = "Hello $name!",
         modifier = modifier
     )
+    Text("我是 main 分支的修改")
 }
 
 @Preview(showBackground = true)
