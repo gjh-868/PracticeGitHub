@@ -1,32 +1,57 @@
-plugins {
-    alias(libs.plugins.android.library)
+import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.dsl.LibraryExtension
+
+val isHomeModule = project.findProperty("isHomeModule")?.toString()?.toBoolean() ?: false
+
+if (isHomeModule) {
+    apply(plugin = "com.android.application")
+} else {
+    apply(plugin = "com.android.library")
 }
 
-android {
-    namespace = "com.example.home"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
+if (isHomeModule) {
+    configure<ApplicationExtension> {
+        namespace = "com.example.home"
+        compileSdk {
+            version = release(36) {
+                minorApiLevel = 1
+            }
+        }
+        defaultConfig {
+            // 如果是独立运行，必须加 applicationId
+            applicationId = "com.example.home"
+            minSdk = 24
+            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+        compileOptions {
+            sourceCompatibility = JavaVersion.VERSION_11
+            targetCompatibility = JavaVersion.VERSION_11
         }
     }
-
-    defaultConfig {
-        minSdk = 24
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+} else {
+    configure<LibraryExtension> {
+        namespace = "com.example.home"
+        compileSdk {
+            version = release(36) {
+                minorApiLevel = 1
+            }
+        }
+        defaultConfig {
+            minSdk = 24
+            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+        compileOptions {
+            sourceCompatibility = JavaVersion.VERSION_11
+            targetCompatibility = JavaVersion.VERSION_11
+        }
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
 }
 
 dependencies {
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
+    add("implementation", libs.androidx.appcompat)
+    add("implementation", libs.androidx.core.ktx)
+    add("implementation", libs.material)
+    add("testImplementation", libs.junit)
+    add("androidTestImplementation", libs.androidx.espresso.core)
+    add("androidTestImplementation", libs.androidx.junit)
 }

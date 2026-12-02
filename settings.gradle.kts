@@ -24,3 +24,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "PracticeGithub"
 include(":app")
+include(":home")
+include(":detail")
